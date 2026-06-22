@@ -330,12 +330,39 @@
 
     #chart {
       width: 100%;
-      height: 620px;
+      height: 700px;
       display: block;
+      position: relative;
       border-radius: 18px;
       background:
         linear-gradient(180deg, rgba(250,247,241,0.94), rgba(255,255,255,0.98));
       border: 1px solid rgba(36,27,22,0.08);
+    }
+
+    .chart-stage {
+      position: relative;
+    }
+
+    .chart-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .chart-hit {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .chart-hit:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .hover-card {
@@ -357,6 +384,66 @@
     .hover-card.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .detail-panel {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(36,27,22,0.1);
+      background: rgba(255,249,242,0.96);
+    }
+
+    .detail-panel h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .detail-header {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .detail-image {
+      width: 88px;
+      height: 88px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      background: #f3ede4;
+    }
+
+    .proposal-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-weight: 800;
+      background: rgba(187,95,61,0.12);
+    }
+
+    .detail-header h4 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: -0.035em;
+    }
+
+    .detail-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     .hover-top {
@@ -463,6 +550,36 @@
       background: rgba(251,248,242,0.96);
     }
 
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.92);
+      flex-wrap: wrap;
+    }
+
+    .toolbar-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .table-control-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .table-view-bar {
+      margin-top: 0;
+    }
+
     .table-wrap {
       overflow: auto;
     }
@@ -487,6 +604,31 @@
       border-bottom: 1px solid var(--line);
     }
 
+    .sort-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+
+    .sort-button.active {
+      color: var(--ink);
+    }
+
+    .sort-state {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1;
+    }
+
     tbody td {
       padding: 14px 12px;
       border-bottom: 1px solid rgba(36,27,22,0.07);
@@ -497,6 +639,17 @@
 
     tbody tr:hover {
       background: rgba(251,247,240,0.7);
+    }
+
+    .table-group-row td {
+      padding: 10px 12px;
+      background: rgba(246,240,230,0.96);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(36,27,22,0.1);
     }
 
     .product-cell {
@@ -569,8 +722,12 @@
         grid-template-columns: 1fr;
       }
 
+      .detail-header {
+        grid-template-columns: 1fr;
+      }
+
       #chart {
-        height: 520px;
+        height: 620px;
       }
     }
 
@@ -603,7 +760,7 @@
 <body>
   <div class="page">
     <section class="hero">
-      <div class="eyebrow">Jjudre Pricing Research · as of 2026-06-18</div>
+      <div class="eyebrow">Jjudre Pricing Research · as of 2026-06-22</div>
       <h1>쭈드레 3중 본딩 헤어미스트는<br />`100ml · 21,900원`이 가장 설득력 있습니다.</h1>
       <div class="hero-copy">
         <p>
@@ -671,11 +828,11 @@
                 <div class="badge pill-tone-olive">살롱/프로</div>
               </div>
               <div class="kpi" style="margin-top:14px;">
-                <strong>250.0원/mL</strong>
-                <span>중앙값 · 표본 5개</span>
+                <strong>329.2원/mL</strong>
+                <span>중앙값 · 표본 15개</span>
               </div>
               <div class="footer-note" style="margin-top:12px;">
-                범위는 약 <strong style="color:var(--ink);">140.0 ~ 1201.9원/mL</strong>입니다.
+                범위는 약 <strong style="color:var(--ink);">140.0 ~ 2283.7원/mL</strong>입니다.
               </div>
             </div>
 <div class="card">
@@ -684,7 +841,7 @@
               </div>
               <div class="kpi" style="margin-top:14px;">
                 <strong>160.0원/mL</strong>
-                <span>중앙값 · 표본 4개</span>
+                <span>중앙값 · 표본 5개</span>
               </div>
               <div class="footer-note" style="margin-top:12px;">
                 범위는 약 <strong style="color:var(--ink);">100.0 ~ 332.5원/mL</strong>입니다.
@@ -695,11 +852,11 @@
                 <div class="badge pill-tone-gold">프리미엄 홈케어</div>
               </div>
               <div class="kpi" style="margin-top:14px;">
-                <strong>324.8원/mL</strong>
-                <span>중앙값 · 표본 6개</span>
+                <strong>285.5원/mL</strong>
+                <span>중앙값 · 표본 17개</span>
               </div>
               <div class="footer-note" style="margin-top:12px;">
-                범위는 약 <strong style="color:var(--ink);">257.2 ~ 1522.5원/mL</strong>입니다.
+                범위는 약 <strong style="color:var(--ink);">199.9 ~ 1522.5원/mL</strong>입니다.
               </div>
             </div>
 <div class="card">
@@ -771,7 +928,38 @@
           <p>
             x축은 `정가 기준 KRW/mL`, y축은 `채널 권위 점수`입니다.
             1에 가까울수록 대중 retail, 5에 가까울수록 프로 살롱/전문가 전용입니다.
-            마우스를 올리면 카드가 뜹니다.
+            현재 표본은 총 `40개 SKU`이며, 살롱/프로 `15개`, 프리미엄 홈케어 `17개`를 포함합니다.
+            마우스를 올리면 미리보기가 뜨고, 점을 클릭하면 아래 상세 카드가 고정됩니다.
+          </p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>살롱/프로</h3>
+          <p>
+            미용실 전용 브랜드, 살롱 테크니션 권위, 글로벌 프로 라인 중심입니다.
+            수입 브랜드와 국내 살롱 브랜드를 함께 묶었습니다. 현재 표본 `15개`.
+          </p>
+        </div>
+        <div class="card">
+          <h3>대중 기능성</h3>
+          <p>
+            올리브영·대중 리테일에서 손상/열보호/엉킴 개선을 파는 기능성 미스트군입니다.
+            가성비와 접근성이 가장 강한 세그입니다. 현재 표본 `5개`.
+          </p>
+        </div>
+        <div class="card">
+          <h3>프리미엄 홈케어</h3>
+          <p>
+            Sephora·백화점·프리미엄 셀렉트 리테일 중심의 홈케어 세그입니다.
+            살롱 무드는 있으나 구매 채널은 소비자 직접형에 가깝습니다. 현재 표본 `17개`.
+          </p>
+        </div>
+        <div class="card">
+          <h3>약국/더모</h3>
+          <p>
+            향/감성보다 손상, 두피, 밀도, 열 보호처럼 문제 해결형 언어가 강한 제품군입니다.
+            약국 입점 가능성 관점에서 따로 봐야 하는 축입니다. 현재 표본 `3개`.
           </p>
         </div>
       </div>
@@ -786,8 +974,11 @@
             그래서 `200원대 초반/mL`가 가장 균형이 좋습니다.
           </p>
         </div>
-        <svg id="chart" viewBox="0 0 1180 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="헤어미스트 포지셔닝 맵"></svg>
-        <div class="hover-card" id="hoverCard"></div>
+        <div class="chart-stage">
+          <svg id="chart" viewBox="0 0 1180 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="헤어미스트 포지셔닝 맵"></svg>
+          <div class="chart-overlay" id="chartOverlay"></div>
+          <div class="hover-card" id="hoverCard"></div>
+        </div>
         <div class="map-legend">
           <div class="legend-item"><span class="dot" style="background:#4f77a8"></span> 대중 기능성</div>
           <div class="legend-item"><span class="dot" style="background:#6d7f43"></span> 살롱/프로</div>
@@ -795,6 +986,7 @@
           <div class="legend-item"><span class="dot" style="background:#2f7c76"></span> 약국/더모</div>
           <div class="legend-item"><span class="dot" style="background:#bb5f3d"></span> 쭈드레 제안안</div>
         </div>
+        <div class="detail-panel" id="detailPanel"></div>
       </div>
     </section>
 
@@ -809,17 +1001,25 @@
         <div class="table-note">
           `상시할인가`는 현재 공개된 기획가, 쿠폰가, 혹은 Subscribe & Save/대표 할인 노출가를 사용했습니다.
           증정 기획 SKU는 `현재가` 단가가 실제보다 유리하게 보일 수 있어서, 맵의 x축은 `정가 기준`만 사용했습니다.
+          숫자 열은 헤더를 눌러 오름차순/내림차순 정렬할 수 있고, `채널` 정렬로 세그먼트별 묶음도 볼 수 있습니다.
+        </div>
+        <div class="table-controls">
+          <div class="toolbar-inline">
+            <span class="table-control-label">표 보기</span>
+            <div class="filter-bar table-view-bar" id="tableViewBar"></div>
+          </div>
+          <div class="footer-note" id="tableSummaryNote" style="margin-top:0;"></div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>브랜드 / 상품</th>
-                <th>채널</th>
-                <th>용량</th>
-                <th>정가</th>
-                <th>현재가</th>
-                <th>용량당 가격</th>
+                <th><button class="sort-button" data-sort="brand">브랜드 / 상품 <span class="sort-state"></span></button></th>
+                <th><button class="sort-button" data-sort="channel">채널 <span class="sort-state"></span></button></th>
+                <th><button class="sort-button" data-sort="unit_volume_ml">용량 <span class="sort-state"></span></button></th>
+                <th><button class="sort-button" data-sort="price_list_krw">정가 <span class="sort-state"></span></button></th>
+                <th><button class="sort-button" data-sort="price_sale_krw">현재가 <span class="sort-state"></span></button></th>
+                <th><button class="sort-button" data-sort="unit_price_list_krw_ml">용량당 가격 <span class="sort-state"></span></button></th>
                 <th>국가</th>
                 <th>인지도/스케일 신호</th>
                 <th>핵심 소구</th>
@@ -861,14 +1061,14 @@
     </section>
 
     <div class="footer-note">
-      조사 기준일: 2026-06-18. 해외 판매가는 공개 PDP/리테일러 가격을 KRW로 환산했습니다.
+      조사 기준일: 2026-06-22. 해외 판매가는 공개 PDP/리테일러 가격을 KRW로 환산했습니다.
       환율은 `1 USD = 1,522.46 KRW`, `1 EUR = 1,758.45 KRW`를 사용했습니다.
       제품별 대표 이미지가 공개 페이지에서 안정적으로 잡히지 않는 경우에는 placeholder를 사용했습니다.
     </div>
   </div>
 
   <script>
-    const REPORT_DATA_GZIP = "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";
+    const REPORT_DATA_GZIP = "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";
     let REPORT_DATA = null;
 
     const channelStyle = {
@@ -885,17 +1085,16 @@
       { key: "Premium Homecare", label: "프리미엄 홈케어" },
       { key: "Pharmacy Dermocosmetic", label: "약국/더모" },
     ];
+    const tableViews = [
+      { key: "flat", label: "기본 보기" },
+      { key: "grouped", label: "세그먼트별 묶음" },
+    ];
 
     let activeFilter = "all";
-    const itemLabelConfig = {
-      "unove-water-essence": { text: "UNOVE", dx: 12, dy: -10, anchor: "start" },
-      "amos-quick-bond": { text: "AMOS", dx: 12, dy: -14, anchor: "start" },
-      "chahong-keratin": { text: "CHAHONG", dx: 12, dy: -10, anchor: "start" },
-      "olaplex-no9": { text: "OLAPLEX No.9", dx: 12, dy: -8, anchor: "start" },
-      "ducray-neoptide": { text: "Ducray", dx: -12, dy: -8, anchor: "end" },
-      "wella-miracle-rescue": { text: "Wella", dx: -12, dy: 18, anchor: "end" },
-      "living-proof-triple-bond": { text: "Living Proof", dx: -12, dy: -8, anchor: "end" },
-    };
+    let sortKey = "unit_price_list_krw_ml";
+    let sortDirection = "asc";
+    let tableView = "flat";
+    let selectedEntity = { kind: "proposal", id: "jjudre_recommended" };
     const proposalLabelConfig = {
       jjudre_alt: { dx: -18, dy: -24, anchor: "end" },
       jjudre_recommended: { dx: 18, dy: 28, anchor: "start" },
@@ -903,9 +1102,14 @@
     };
 
     const chart = document.getElementById("chart");
+    const chartOverlay = document.getElementById("chartOverlay");
     const hoverCard = document.getElementById("hoverCard");
+    const detailPanel = document.getElementById("detailPanel");
     const tableBody = document.getElementById("tableBody");
     const filterBar = document.getElementById("filterBar");
+    const tableViewBar = document.getElementById("tableViewBar");
+    const tableSummaryNote = document.getElementById("tableSummaryNote");
+    const sortButtons = Array.from(document.querySelectorAll(".sort-button"));
 
     async function loadReportData() {
       const bytes = Uint8Array.from(atob(REPORT_DATA_GZIP), (char) => char.charCodeAt(0));
@@ -927,6 +1131,41 @@
       return REPORT_DATA.items.filter((item) => item.channel === activeFilter);
     }
 
+    function sortValue(item, key) {
+      if (key === "brand") return `${item.brand} ${item.product}`;
+      if (key === "channel") return channelStyle[item.channel].label;
+      return item[key];
+    }
+
+    function sortedItems(items) {
+      return [...items].sort((left, right) => {
+        const leftValue = sortValue(left, sortKey);
+        const rightValue = sortValue(right, sortKey);
+        let result = 0;
+        if (typeof leftValue === "number" && typeof rightValue === "number") {
+          result = leftValue - rightValue;
+        } else {
+          result = String(leftValue).localeCompare(String(rightValue), "ko-KR");
+        }
+        if (result === 0) {
+          result =
+            left.brand.localeCompare(right.brand, "ko-KR") ||
+            left.product.localeCompare(right.product, "ko-KR");
+        }
+        return sortDirection === "asc" ? result : -result;
+      });
+    }
+
+    function syncSelectedEntity() {
+      if (selectedEntity.kind !== "item") return;
+      const visibleIds = new Set(filteredItems().map((item) => item.id));
+      if (visibleIds.has(selectedEntity.id)) return;
+      const fallback = filteredItems()[0];
+      selectedEntity = fallback
+        ? { kind: "item", id: fallback.id }
+        : { kind: "proposal", id: "jjudre_recommended" };
+    }
+
     function renderFilters() {
       filterBar.innerHTML = "";
       filters.forEach((filter) => {
@@ -935,12 +1174,51 @@
         button.textContent = filter.label;
         button.addEventListener("click", () => {
           activeFilter = filter.key;
+          syncSelectedEntity();
           renderFilters();
           renderChart();
           renderTable();
+          renderDetailPanel();
         });
         filterBar.appendChild(button);
       });
+    }
+
+    function renderTableViewBar() {
+      tableViewBar.innerHTML = "";
+      tableViews.forEach((view) => {
+        const button = document.createElement("button");
+        button.className = `filter-chip${view.key === tableView ? " active" : ""}`;
+        button.textContent = view.label;
+        button.addEventListener("click", () => {
+          tableView = view.key;
+          renderTableViewBar();
+          renderTable();
+        });
+        tableViewBar.appendChild(button);
+      });
+    }
+
+    function renderSortButtons() {
+      sortButtons.forEach((button) => {
+        const key = button.dataset.sort;
+        const active = key === sortKey;
+        button.classList.toggle("active", active);
+        const state = button.querySelector(".sort-state");
+        if (!state) return;
+        state.textContent = active ? (sortDirection === "asc" ? "▲" : "▼") : "↕";
+      });
+    }
+
+    function toggleSort(key) {
+      if (sortKey === key) {
+        sortDirection = sortDirection === "asc" ? "desc" : "asc";
+      } else {
+        sortKey = key;
+        sortDirection = "asc";
+      }
+      renderSortButtons();
+      renderTable();
     }
 
     function chartXScale(value, maxValue) {
@@ -950,13 +1228,24 @@
     }
 
     function chartYScale(score) {
-      const top = 70;
-      const bottom = 560;
+      const top = 86;
+      const bottom = 650;
       return bottom - ((score - 1) / 4) * (bottom - top);
     }
 
     function radiusForVolume(volume) {
       return Math.max(7, Math.min(19, Math.sqrt(volume) * 1.12));
+    }
+
+    function pointOffsets(item) {
+      const seed = Array.from(item.id).reduce(
+        (sum, char, index) => sum + char.charCodeAt(0) * (index + 1),
+        0
+      );
+      return {
+        x: ((seed % 7) - 3) * 3.2,
+        y: (((Math.floor(seed / 7)) % 7) - 3) * 2.8,
+      };
     }
 
     function setHover(content, x, y) {
@@ -977,10 +1266,14 @@
       hoverCard.classList.remove("visible");
     }
 
+    function proposalVisual(label) {
+      return `<div class="hover-image proposal-visual">${label}</div>`;
+    }
+
     function proposalContent(item) {
       return `
         <div class="hover-top">
-          <img class="hover-image" src="${item.imageData || ""}" alt="" />
+          ${proposalVisual(item.label)}
           <div>
             <h4>${item.label} · ${item.name}</h4>
             <p>권장 포지션 제안안</p>
@@ -995,8 +1288,40 @@
       `;
     }
 
-    function shouldLabelItem(item) {
-      return Boolean(itemLabelConfig[item.id]);
+    function entityBySelection() {
+      if (selectedEntity.kind === "proposal") {
+        return REPORT_DATA.proposals.find((item) => item.id === selectedEntity.id) || REPORT_DATA.proposals[0];
+      }
+      return REPORT_DATA.items.find((item) => item.id === selectedEntity.id) || filteredItems()[0] || REPORT_DATA.proposals[0];
+    }
+
+    function setSelected(kind, id) {
+      selectedEntity = { kind, id };
+      renderChart();
+      renderDetailPanel();
+    }
+
+    function brandLabel(item) {
+      return item.brand
+        .replace(" Professionals", "")
+        .replace(" Professional", "")
+        .replace(" Hairscience", "")
+        .replace(" Beauty by Rihanna", "");
+    }
+
+    function shortLabel(text, maxLength = 18) {
+      return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
+    }
+
+    function productLabel(item) {
+      return shortLabel(
+        item.product
+          .replace("Leave-In Conditioner", "Leave-In")
+          .replace("Conditioning Spray", "Spray")
+          .replace("Multi-Tasking", "Multi")
+          .replace("Multi-Benefit", "Multi")
+          .replace("Heat Protection", "Heat")
+      );
     }
 
     function itemContent(item) {
@@ -1025,6 +1350,130 @@
       `;
     }
 
+    function itemDetailContent(item) {
+      return `
+        <h3>선택 상품 상세</h3>
+        <div class="detail-header">
+          <img class="detail-image" src="${item.image_data_uri}" alt="${item.brand} ${item.product}" />
+          <div>
+            <h4>${item.brand} · ${item.product}</h4>
+            <p>${item.country} · ${channelStyle[item.channel].label} · 권위 ${item.authority_score.toFixed(1)}/5</p>
+            <p>${item.authority_reason}</p>
+          </div>
+        </div>
+        <div class="hover-metrics">
+          <div class="hover-metric"><span>용량</span><strong>${item.volume_label}</strong></div>
+          <div class="hover-metric"><span>정가</span><strong>${formatKrw(item.price_list_krw)}</strong></div>
+          <div class="hover-metric"><span>현재가</span><strong>${formatKrw(item.price_sale_krw)}</strong></div>
+          <div class="hover-metric"><span>정가 기준 단가</span><strong>${formatUnit(item.unit_price_list_krw_ml)}</strong></div>
+        </div>
+        <div class="footer-note" style="margin-top:12px;">
+          <strong style="color:var(--ink); display:block; margin-bottom:4px;">핵심 소구</strong>
+          ${item.claim_summary}
+        </div>
+        <div class="footer-note" style="margin-top:12px;">
+          <strong style="color:var(--ink); display:block; margin-bottom:4px;">인지도/스케일 신호</strong>
+          ${item.scale_signal}
+        </div>
+        <div class="footer-note" style="margin-top:12px;">
+          <strong style="color:var(--ink); display:block; margin-bottom:4px;">현재가 메모</strong>
+          ${item.current_sale_note}
+        </div>
+        <div class="detail-actions action-links">
+          <a href="${item.pdp_url}" target="_blank" rel="noreferrer">PDP</a>
+          <a class="source-link" href="${item.price_source_url}" target="_blank" rel="noreferrer">가격 근거</a>
+        </div>
+      `;
+    }
+
+    function proposalDetailContent(item) {
+      return `
+        <h3>쭈드레 제안안 상세</h3>
+        <div class="detail-header">
+          <div class="detail-image proposal-visual">${item.label}</div>
+          <div>
+            <h4>${item.name}</h4>
+            <p>${item.label} 포지션 · 채널 권위 ${item.authority_score.toFixed(1)} / 5</p>
+            <p>${item.note}</p>
+          </div>
+        </div>
+        <div class="hover-metrics">
+          <div class="hover-metric"><span>용량</span><strong>${item.volume_ml}ml</strong></div>
+          <div class="hover-metric"><span>정가</span><strong>${formatKrw(item.price_krw)}</strong></div>
+          <div class="hover-metric"><span>정가 기준 단가</span><strong>${formatUnit(item.unit_price_krw_ml)}</strong></div>
+          <div class="hover-metric"><span>메시지</span><strong>${item.label}</strong></div>
+        </div>
+      `;
+    }
+
+    function renderDetailPanel() {
+      const entity = entityBySelection();
+      detailPanel.innerHTML = selectedEntity.kind === "proposal"
+        ? proposalDetailContent(entity)
+        : itemDetailContent(entity);
+    }
+
+    function resolveLabelLayouts(items, maxValue) {
+      const chartCenter = 590;
+      const topBound = 92;
+      const bottomBound = 622;
+      const minGap = activeFilter === "all" ? 34 : 40;
+      const layoutSeed = [...items].sort((left, right) =>
+        left.authority_score - right.authority_score ||
+        left.unit_price_list_krw_ml - right.unit_price_list_krw_ml
+      );
+      const records = layoutSeed.map((item, index) => {
+        const offset = pointOffsets(item);
+        const x = chartXScale(item.unit_price_list_krw_ml, maxValue) + offset.x;
+        const y = chartYScale(item.authority_score) + offset.y;
+        let side = x <= chartCenter ? "right" : "left";
+        if (x < 360) {
+          side = index % 2 === 0 ? "left" : "right";
+        } else if (activeFilter !== "all" && x < 420) {
+          side = index % 2 === 0 ? "left" : "right";
+        } else if (x < 180) {
+          side = index % 2 === 0 ? "right" : "left";
+        } else if (x < 360) {
+          side = index % 3 === 0 ? "left" : "right";
+        }
+        const bucketSize = x < 360 ? 120 : x < 520 ? 150 : 190;
+        return {
+          item,
+          x,
+          y,
+          side,
+          targetY: y - 6,
+          bucket: activeFilter === "all" ? `${side}-${Math.floor(x / bucketSize)}` : `${side}-${Math.floor(x / 180)}`,
+        };
+      });
+
+      const groups = new Map();
+      records.forEach((record) => {
+        if (!groups.has(record.bucket)) groups.set(record.bucket, []);
+        groups.get(record.bucket).push(record);
+      });
+
+      groups.forEach((group) => {
+        group.sort((left, right) => left.targetY - right.targetY);
+        group.forEach((record, index) => {
+          const previousY = index === 0 ? topBound : group[index - 1].labelY + minGap;
+          record.labelY = Math.max(record.targetY, previousY);
+        });
+        const overflow = group[group.length - 1].labelY - bottomBound;
+        if (overflow > 0) {
+          group[group.length - 1].labelY -= overflow;
+          for (let index = group.length - 2; index >= 0; index -= 1) {
+            group[index].labelY = Math.min(group[index].labelY, group[index + 1].labelY - minGap);
+          }
+        }
+        group.forEach((record) => {
+          record.labelY = Math.max(topBound, Math.min(bottomBound, record.labelY));
+        });
+      });
+
+      return records;
+    }
+
     function svg(tag, attrs = {}, children = []) {
       const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
       Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
@@ -1032,12 +1481,33 @@
       return node;
     }
 
+    function appendHitTarget({ x, y, diameter, label, onClick, onHover, kind, id }) {
+      const bounds = chart.getBoundingClientRect();
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "chart-hit";
+      button.dataset.kind = kind;
+      button.dataset.id = id;
+      button.setAttribute("aria-label", label);
+      button.style.left = `${(x / 1180) * bounds.width}px`;
+      button.style.top = `${(y / 720) * bounds.height}px`;
+      button.style.width = `${Math.max(18, diameter)}px`;
+      button.style.height = `${Math.max(18, diameter)}px`;
+      button.addEventListener("mousemove", () => onHover?.());
+      button.addEventListener("mouseleave", hideHover);
+      button.addEventListener("click", onClick);
+      chartOverlay.appendChild(button);
+    }
+
     function renderChart() {
       chart.innerHTML = "";
+      chartOverlay.innerHTML = "";
       const items = filteredItems();
+      const selected = entityBySelection();
       const allXValues = REPORT_DATA.items.map((item) => item.unit_price_list_krw_ml)
         .concat(REPORT_DATA.proposals.map((item) => item.unit_price_krw_ml));
       const maxValue = Math.max(1200, Math.max(...allXValues) + 60);
+      const labelLayouts = resolveLabelLayouts(items, maxValue);
 
       const horizontalScores = [1, 2, 3, 4, 5];
       horizontalScores.forEach((score) => {
@@ -1062,12 +1532,12 @@
       xTicks.forEach((tick) => {
         const x = chartXScale(tick, maxValue);
         chart.appendChild(svg("line", {
-          x1: x, x2: x, y1: 70, y2: 560,
+          x1: x, x2: x, y1: 86, y2: 650,
           stroke: "rgba(36,27,22,0.08)", "stroke-width": 1
         }));
         chart.appendChild(svg("text", {
           x,
-          y: 590,
+          y: 686,
           "text-anchor": "middle",
           fill: "#6d6054",
           "font-size": 12,
@@ -1077,7 +1547,7 @@
 
       chart.appendChild(svg("text", {
         x: 590,
-        y: 32,
+        y: 38,
         "text-anchor": "middle",
         fill: "#241b16",
         "font-size": 18,
@@ -1085,8 +1555,8 @@
       }, [document.createTextNode("정가 기준 용량당 가격 x 채널 권위")]));
 
       const quadrants = [
-        { x: 260, y: 118, w: 260, h: 92, fill: "rgba(220,238,234,0.68)", title: "낮은 단가 · 높은 권위", body: "쭈드레가 노려야 하는 핵심 구간" },
-        { x: 720, y: 118, w: 250, h: 92, fill: "rgba(243,217,215,0.62)", title: "높은 단가 · 높은 권위", body: "수입 프리미엄/고농축 treatment 영역" },
+        { x: 260, y: 136, w: 260, h: 102, fill: "rgba(220,238,234,0.68)", title: "낮은 단가 · 높은 권위", body: "쭈드레가 노려야 하는 핵심 구간" },
+        { x: 720, y: 136, w: 250, h: 102, fill: "rgba(243,217,215,0.62)", title: "높은 단가 · 높은 권위", body: "수입 프리미엄/고농축 treatment 영역" },
       ];
 
       quadrants.forEach((quad) => {
@@ -1102,145 +1572,293 @@
       });
 
       items.forEach((item) => {
-        const x = chartXScale(item.unit_price_list_krw_ml, maxValue);
-        const y = chartYScale(item.authority_score);
+        const offset = pointOffsets(item);
+        const x = chartXScale(item.unit_price_list_krw_ml, maxValue) + offset.x;
+        const y = chartYScale(item.authority_score) + offset.y;
         const r = radiusForVolume(item.unit_volume_ml);
         const style = channelStyle[item.channel];
+        const isSelected = selectedEntity.kind === "item" && selected.id === item.id;
+
+        if (isSelected) {
+          chart.appendChild(svg("circle", {
+            cx: x,
+            cy: y,
+            r: r + 5,
+            fill: "none",
+            stroke: style.color,
+            "stroke-opacity": 0.22,
+            "stroke-width": 8
+          }));
+        }
+
         const circle = svg("circle", {
           cx: x,
           cy: y,
           r,
+          "data-item-id": item.id,
           fill: style.color,
           "fill-opacity": 0.84,
-          stroke: "#fffdf8",
-          "stroke-width": 2.5,
+          stroke: isSelected ? "#241b16" : "#fffdf8",
+          "stroke-width": isSelected ? 3.5 : 2.5,
           cursor: "pointer"
         });
 
         circle.addEventListener("mousemove", () => setHover(itemContent(item), x, y));
         circle.addEventListener("mouseleave", hideHover);
+        circle.addEventListener("click", () => {
+          hideHover();
+          setSelected("item", item.id);
+        });
         chart.appendChild(circle);
+        appendHitTarget({
+          x,
+          y,
+          diameter: Math.max(18, (r + 6) * 2),
+          label: `${item.brand} ${item.product} 선택`,
+          onClick: () => {
+            hideHover();
+            setSelected("item", item.id);
+          },
+          onHover: () => setHover(itemContent(item), x, y),
+          kind: "item",
+          id: item.id,
+        });
+      });
 
-        if (shouldLabelItem(item)) {
-          const label = itemLabelConfig[item.id];
-          chart.appendChild(svg("text", {
-            x: x + label.dx,
-            y: y + label.dy,
-            fill: "#3c2d24",
-            "font-size": 11,
-            "font-weight": 700,
-            "text-anchor": label.anchor,
-            stroke: "#fffaf2",
-            "stroke-width": 3,
-            "paint-order": "stroke"
-          }, [document.createTextNode(label.text)]));
-        }
+      labelLayouts.forEach((record) => {
+        const { item, x, y, side, labelY } = record;
+        const isSelected = selectedEntity.kind === "item" && selected.id === item.id;
+        const labelOffset = activeFilter === "all"
+          ? (x < 360 ? 30 : 22)
+          : 40;
+        const labelX = side === "right" ? x + labelOffset : x - labelOffset;
+        const anchor = side === "right" ? "start" : "end";
+        const lineEndX = side === "right" ? labelX - 7 : labelX + 7;
+        const group = svg("g", { cursor: "pointer", class: "item-label", "data-item-id": item.id });
+        group.appendChild(svg("line", {
+          x1: x,
+          y1: y,
+          x2: lineEndX,
+          y2: labelY + 4,
+          stroke: isSelected ? "#241b16" : "rgba(60,45,36,0.32)",
+          "stroke-width": isSelected ? 1.9 : 1.2
+        }));
+        const text = svg("text", {
+          x: labelX,
+          y: labelY,
+          fill: isSelected ? "#241b16" : "#3c2d24",
+          "font-size": 11,
+          "font-weight": 800,
+          "text-anchor": anchor,
+          stroke: "#fffaf2",
+          "stroke-width": 4,
+          "paint-order": "stroke"
+        });
+        text.appendChild(svg("tspan", { x: labelX, dy: 0 }, [document.createTextNode(shortLabel(brandLabel(item), 18))]));
+        text.appendChild(svg("tspan", {
+          x: labelX,
+          dy: 12,
+          fill: "#6d6054",
+          "font-size": 10,
+          "font-weight": 700
+        }, [document.createTextNode(productLabel(item))]));
+        group.appendChild(text);
+        group.addEventListener("mousemove", () => setHover(itemContent(item), x, y));
+        group.addEventListener("mouseleave", hideHover);
+        group.addEventListener("click", () => {
+          hideHover();
+          setSelected("item", item.id);
+        });
+        chart.appendChild(group);
+        const box = text.getBBox();
+        const labelBg = svg("rect", {
+          x: box.x - 6,
+          y: box.y - 4,
+          width: box.width + 12,
+          height: box.height + 8,
+          rx: 10,
+          fill: "rgba(255,250,242,0.92)",
+          stroke: isSelected ? "rgba(36,27,22,0.18)" : "rgba(36,27,22,0.08)",
+          "stroke-width": 1
+        });
+        group.insertBefore(labelBg, text);
       });
 
       REPORT_DATA.proposals.forEach((item) => {
         const x = chartXScale(item.unit_price_krw_ml, maxValue);
         const y = chartYScale(item.authority_score);
         const label = proposalLabelConfig[item.id] || { dx: 16, dy: -16, anchor: "start" };
+        const isSelected = selectedEntity.kind === "proposal" && selected.id === item.id;
         const diamond = svg("rect", {
           x: x - 9,
           y: y - 9,
           width: 18,
           height: 18,
+          "data-proposal-id": item.id,
           fill: "#bb5f3d",
-          stroke: "#fff5ef",
-          "stroke-width": 2,
+          stroke: isSelected ? "#241b16" : "#fff5ef",
+          "stroke-width": isSelected ? 3 : 2,
           transform: `rotate(45 ${x} ${y})`,
           cursor: "pointer"
         });
         diamond.addEventListener("mousemove", () => setHover(proposalContent(item), x, y));
         diamond.addEventListener("mouseleave", hideHover);
+        diamond.addEventListener("click", () => {
+          hideHover();
+          setSelected("proposal", item.id);
+        });
         chart.appendChild(diamond);
+        appendHitTarget({
+          x,
+          y,
+          diameter: 26,
+          label: `${item.name} 선택`,
+          onClick: () => {
+            hideHover();
+            setSelected("proposal", item.id);
+          },
+          onHover: () => setHover(proposalContent(item), x, y),
+          kind: "proposal",
+          id: item.id,
+        });
 
-        chart.appendChild(svg("line", {
+        const proposalLine = svg("line", {
           x1: x,
           y1: y,
           x2: x + label.dx * 0.72,
           y2: y + label.dy * 0.72,
-          stroke: "rgba(143,71,45,0.55)",
-          "stroke-width": 1.5,
+          "data-proposal-id": item.id,
+          stroke: isSelected ? "#8f472d" : "rgba(143,71,45,0.55)",
+          "stroke-width": isSelected ? 2.1 : 1.5,
           "stroke-dasharray": "4 4"
-        }));
-        chart.appendChild(svg("text", {
+        });
+        const proposalName = svg("text", {
           x: x + label.dx,
           y: y + label.dy,
+          "data-proposal-id": item.id,
           fill: "#8f472d",
           "font-size": 12,
           "font-weight": 800,
           "text-anchor": label.anchor,
           stroke: "#fff7f2",
           "stroke-width": 4,
-          "paint-order": "stroke"
-        }, [document.createTextNode(`${item.label} · ${item.volume_ml}ml`)]));
-        chart.appendChild(svg("text", {
+          "paint-order": "stroke",
+          cursor: "pointer"
+        }, [document.createTextNode(`${item.label} · ${item.volume_ml}ml`)]);
+        const proposalPrice = svg("text", {
           x: x + label.dx,
           y: y + label.dy + 16,
+          "data-proposal-id": item.id,
           fill: "#8f472d",
           "font-size": 11,
           "font-weight": 700,
           "text-anchor": label.anchor,
           stroke: "#fff7f2",
           "stroke-width": 4,
-          "paint-order": "stroke"
-        }, [document.createTextNode(formatKrw(item.price_krw))]));
+          "paint-order": "stroke",
+          cursor: "pointer"
+        }, [document.createTextNode(formatKrw(item.price_krw))]);
+        [proposalLine, proposalName, proposalPrice].forEach((node) => {
+          node.addEventListener("mousemove", () => setHover(proposalContent(item), x, y));
+          node.addEventListener("mouseleave", hideHover);
+          node.addEventListener("click", () => {
+            hideHover();
+            setSelected("proposal", item.id);
+          });
+          chart.appendChild(node);
+        });
       });
     }
 
+    function renderTableSummary(rows) {
+      const filterLabel = filters.find((filter) => filter.key === activeFilter)?.label || "전체";
+      const viewLabel = tableViews.find((view) => view.key === tableView)?.label || "기본 보기";
+      tableSummaryNote.textContent = `현재 보기: ${filterLabel} · ${viewLabel} · 총 ${rows.length}개 SKU`;
+    }
+
+    function appendTableRow(item) {
+      const tr = document.createElement("tr");
+      const style = channelStyle[item.channel];
+      tr.innerHTML = `
+        <td>
+          <div class="product-cell">
+            <img src="${item.image_data_uri}" alt="${item.brand} ${item.product}" />
+            <div class="product-meta">
+              <strong>${item.brand}</strong>
+              <span>${item.product}</span>
+              <span>${item.format}</span>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="badge" style="background:${style.soft}; color:${style.color}; border-color:transparent;">${style.label}</div>
+          <div class="footer-note" style="margin-top:8px;">권위 ${item.authority_score.toFixed(1)} / 5</div>
+        </td>
+        <td>${item.volume_label}</td>
+        <td>${formatKrw(item.price_list_krw)}</td>
+        <td>
+          ${formatKrw(item.price_sale_krw)}
+          <div class="footer-note">${item.current_sale_note}</div>
+        </td>
+        <td>
+          <strong>${formatUnit(item.unit_price_list_krw_ml)}</strong>
+          <div class="footer-note">현재가 기준 ${formatUnit(item.unit_price_sale_krw_ml)}</div>
+        </td>
+        <td>${item.country}</td>
+        <td>${item.scale_signal}</td>
+        <td>${item.claim_summary}</td>
+        <td>
+          <div class="action-links">
+            <a href="${item.pdp_url}" target="_blank" rel="noreferrer">PDP</a>
+            <a class="source-link" href="${item.price_source_url}" target="_blank" rel="noreferrer">가격 근거</a>
+          </div>
+        </td>
+      `;
+      tableBody.appendChild(tr);
+    }
+
+    function appendGroupHeader(channel, count) {
+      const tr = document.createElement("tr");
+      tr.className = "table-group-row";
+      const td = document.createElement("td");
+      td.colSpan = 10;
+      td.textContent = `${channelStyle[channel].label} · ${count}개`;
+      tr.appendChild(td);
+      tableBody.appendChild(tr);
+    }
+
     function renderTable() {
-      const rows = filteredItems();
+      const rows = sortedItems(filteredItems());
       tableBody.innerHTML = "";
-      rows.forEach((item) => {
-        const tr = document.createElement("tr");
-        const style = channelStyle[item.channel];
-        tr.innerHTML = `
-          <td>
-            <div class="product-cell">
-              <img src="${item.image_data_uri}" alt="${item.brand} ${item.product}" />
-              <div class="product-meta">
-                <strong>${item.brand}</strong>
-                <span>${item.product}</span>
-                <span>${item.format}</span>
-              </div>
-            </div>
-          </td>
-          <td>
-            <div class="badge" style="background:${style.soft}; color:${style.color}; border-color:transparent;">${style.label}</div>
-            <div class="footer-note" style="margin-top:8px;">권위 ${item.authority_score.toFixed(1)} / 5</div>
-          </td>
-          <td>${item.volume_label}</td>
-          <td>${formatKrw(item.price_list_krw)}</td>
-          <td>
-            ${formatKrw(item.price_sale_krw)}
-            <div class="footer-note">${item.current_sale_note}</div>
-          </td>
-          <td>
-            <strong>${formatUnit(item.unit_price_list_krw_ml)}</strong>
-            <div class="footer-note">현재가 기준 ${formatUnit(item.unit_price_sale_krw_ml)}</div>
-          </td>
-          <td>${item.country}</td>
-          <td>${item.scale_signal}</td>
-          <td>${item.claim_summary}</td>
-          <td>
-            <div class="action-links">
-              <a href="${item.pdp_url}" target="_blank" rel="noreferrer">PDP</a>
-              <a class="source-link" href="${item.price_source_url}" target="_blank" rel="noreferrer">가격 근거</a>
-            </div>
-          </td>
-        `;
-        tableBody.appendChild(tr);
-      });
+      renderTableSummary(rows);
+      if (tableView === "grouped" && activeFilter === "all") {
+        const channelOrder = filters.slice(1).map((filter) => filter.key);
+        channelOrder.forEach((channel) => {
+          const subset = rows.filter((item) => item.channel === channel);
+          if (!subset.length) return;
+          appendGroupHeader(channel, subset.length);
+          subset.forEach(appendTableRow);
+        });
+        return;
+      }
+      rows.forEach(appendTableRow);
     }
 
     async function init() {
       await loadReportData();
+      sortButtons.forEach((button) => {
+        button.addEventListener("click", () => toggleSort(button.dataset.sort));
+      });
       renderFilters();
+      renderTableViewBar();
+      renderSortButtons();
+      renderDetailPanel();
       renderChart();
       renderTable();
-      window.addEventListener("resize", hideHover);
+      window.addEventListener("resize", () => {
+        hideHover();
+        renderChart();
+      });
       document.addEventListener("scroll", hideHover, true);
     }
 
